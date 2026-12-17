@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDGC MSIT | Learn it. Build it. Ship it.</title>
+<meta name="description" content="Google Developer Groups on Campus at MSIT: a student community for builders, designers and problem solvers.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf7;--surface:#fff;--ink:#17181c;--muted:#5d6068;--line:#e3e1da;--blue:#4285f4;--red:#ea4335;--yellow:#fbbc04;--green:#34a853;--shadow:0 10px 30px -12px rgba(20,20,40,.18);--r:18px}
+[data-theme=dark]{--bg:#0f1115;--surface:#181b21;--ink:#f2f1ec;--muted:#a3a6ae;--line:#2a2e37;--shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:400 1.0625rem/1.65 'Instrument Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .3s,color .3s;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;margin-bottom:.6rem}
+h3{font-size:1.35rem;font-weight:800;margin-bottom:.4rem}
+a{color:inherit}
+p{max-width:62ch;color:var(--muted)}
+.wrap{width:min(1160px,92%);margin-inline:auto}
+section{padding:clamp(4rem,9vw,7rem) 0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:600 1rem 'Instrument Sans';cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--blue)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.sm{padding:.45rem 1rem;font-size:.92rem}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
+.logo{font:800 1.25rem 'Bricolage Grotesque';text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.dots{display:inline-flex;gap:3px}.dots i{width:9px;height:9px;border-radius:50%}
+.dots i:nth-child(1){background:var(--blue)}.dots i:nth-child(2){background:var(--red)}.dots i:nth-child(3){background:var(--yellow)}.dots i:nth-child(4){background:var(--green)}
+.links{display:flex;gap:1.4rem;align-items:center}
+.links a{text-decoration:none;font-weight:500;font-size:.98rem;color:var(--muted)}.links a:hover{color:var(--ink)}
+.actions{display:flex;gap:.6rem;align-items:center}
+#theme{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:1.1rem;color:var(--ink)}
+#burger{display:none;background:none;border:0;font-size:1.6rem;color:var(--ink);cursor:pointer}
+
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:center;padding-top:110px;position:relative}
+.hero h1{font-size:clamp(3rem,10vw,8rem);font-weight:800}
+.hero h1 span{display:block}
+.br{display:inline-block;animation:pop .9s cubic-bezier(.2,1.4,.4,1) both}
+.br.b{color:var(--blue)}.br.r{color:var(--red);animation-delay:.1s}.br.y{color:var(--yellow);animation-delay:.2s}.br.g{color:var(--green);animation-delay:.3s}
+@keyframes pop{from{opacity:0;transform:translateY(40px) rotate(-8deg)}}
+.hero p{font-size:1.25rem;margin:1.4rem 0 2rem}
+.hero .cta{display:flex;gap:1rem;flex-wrap:wrap}
+.code{position:absolute;right:4%;bottom:12%;width:min(340px,38vw);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:1rem 1.2rem;font:500 .85rem/1.7 ui-monospace,Menlo,monospace;color:var(--muted);transform:rotate(3deg)}
+.code b{color:var(--blue)}.code em{color:var(--green);font-style:normal}.code u{color:var(--red);text-decoration:none}
+.code .tl{display:flex;gap:6px;margin-bottom:.6rem}.code .tl i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.caret{display:inline-block;width:8px;height:1em;background:var(--yellow);vertical-align:-2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.marquee{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:1rem 0;background:var(--surface)}
+.marquee div{display:inline-block;animation:slide 28s linear infinite;font:800 1.6rem 'Bricolage Grotesque'}
+.marquee:hover div{animation-play-state:paused}
+.marquee span{margin:0 1.4rem}.marquee span:nth-child(4n+1){color:var(--blue)}.marquee span:nth-child(4n+2){color:var(--red)}.marquee span:nth-child(4n+3){color:var(--yellow)}.marquee span:nth-child(4n){color:var(--green)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* about */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+.pillars{display:grid;gap:1rem}
+.pillar{background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:var(--r);padding:1.2rem 1.4rem;transition:transform .25s}
+.pillar:hover{transform:translateX(8px)}
+.pillar p{font-size:.98rem}
+
+/* domains */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin-top:2.4rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--c)}
+.card .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);font:800 1.1rem ui-monospace,monospace;margin-bottom:1rem}
+.card p{font-size:.98rem}
+
+/* events */
+.tl{position:relative;margin-top:2.6rem;display:grid;gap:1.4rem;padding-left:2rem}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--blue),var(--red),var(--yellow),var(--green));border-radius:3px}
+.ev{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.3rem 1.6rem}
+.ev::before{content:"";position:absolute;left:-2.1rem;top:1.7rem;width:15px;height:15px;border-radius:50%;background:var(--c);border:3px solid var(--bg)}
+.ev small{color:var(--c);font-weight:600}
+
+/* stats + testimonials */
+.band{background:var(--ink);color:var(--bg)}
+.band p{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;margin-top:2.4rem}
+.quote{border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:var(--r);padding:1.6rem}
+.quote p{color:var(--bg);font-size:1.08rem;margin-bottom:1rem}
+.quote cite{font-style:normal;font-weight:600;opacity:.7;font-size:.92rem}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;margin-top:2.4rem}
+.person{text-align:center;transition:transform .25s}.person:hover{transform:rotate(-2deg) scale(1.03)}
+.avatar{aspect-ratio:1;border-radius:28% 72% 60% 40%/45% 40% 60% 55%;background:var(--c);display:grid;place-items:center;font:800 3rem 'Bricolage Grotesque';color:#fff;margin-bottom:.8rem;transition:border-radius .6s}
+.person:hover .avatar{border-radius:50%}
+.person p{margin:auto;font-size:.92rem}
+
+/* join */
+.join{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.8rem;box-shadow:var(--shadow)}
+.tabs{display:flex;gap:.4rem;margin-bottom:1.2rem;background:var(--bg);padding:4px;border-radius:999px;border:1px solid var(--line)}
+.tabs button{flex:1;padding:.55rem;border:0;border-radius:999px;background:none;font:600 .95rem 'Instrument Sans';color:var(--muted);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+form{display:grid;gap:.9rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+label{font-weight:600;font-size:.9rem;display:grid;gap:.3rem}
+input,select,textarea{width:100%;padding:.7rem .85rem;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:1rem}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
+.msg{min-height:1.4rem;font-weight:600;font-size:.95rem}.msg.err{color:var(--red)}.msg.ok{color:var(--green)}
+.hide{display:none!important}
+.mini{font-size:.9rem;margin-top:.8rem}.mini a{color:var(--blue);cursor:pointer;font-weight:600}
+
+/* admin */
+#admin{padding-top:110px;min-height:100vh}
+.tools{display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between;align-items:end;margin:1.4rem 0}
+.tools input{max-width:320px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:.93rem}
+th,td{text-align:left;padding:.8rem 1rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);background:var(--bg);position:sticky;top:0}
+tr:last-child td{border:0}
+.pill{padding:.15rem .6rem;border-radius:999px;background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue);font-weight:600;font-size:.82rem;white-space:nowrap}
+
+footer{border-top:1px solid var(--line);padding:2.4rem 0;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.socials{display:flex;gap:1.2rem}.socials a{font-weight:600;text-decoration:none}.socials a:hover{color:var(--blue)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+ .about,.join{grid-template-columns:1fr}
+ .code{display:none}
+ #burger{display:block}
+ .links{position:absolute;top:68px;left:0;right:0;background:var(--bg);flex-direction:column;padding:1.2rem;border-bottom:1px solid var(--line);display:none;align-items:flex-start}
+ .links.open{display:flex}
+}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+ <a class="logo" href="#top"><span class="dots"><i></i><i></i><i></i><i></i></span>GDGC MSIT</a>
+ <div class="links" id="links">
+  <a href="#about">About</a><a href="#domains">Domains</a><a href="#events">Events</a><a href="#wins">Wins</a><a href="#team">Team</a><a href="#join">Join</a>
+ </div>
+ <div class="actions">
+  <span id="who"></span>
+  <button class="btn sm ghost hide" id="adminLink">Dashboard</button>
+  <button class="btn sm ghost hide" id="logout">Log out</button>
+  <button id="theme" aria-label="Toggle light or dark mode">☾</button>
+  <button id="burger" aria-label="Menu">☰</button>
+ </div>
+</nav></div></header>
+
+<main id="site">
+<section class="hero" id="top"><div class="wrap">
+ <h1><span><b class="br b">&lt;</b>Learn it.</span><span>Build it.</span><span>Ship it<b class="br g">/&gt;</b></span></h1>
+ <p>GDGC MSIT is the student developer community at Maharaja Surajmal Institute of Technology. We run workshops, hack nights and study jams so you can go from "I've heard of it" to "I shipped it".</p>
+ <div class="cta"><a class="btn" href="#join" data-go="register">Join as a member</a><a class="btn ghost" href="#domains">Explore domains</a></div>
+ <div class="code" aria-hidden="true"><div class="tl"><i></i><i></i><i></i></div>
+  <b>const</b> you = <u>new</u> Builder();<br>you.<em>learn</em>(<u>"anything"</u>);<br>you.<em>joinCommunity</em>();<br>you.<em>ship</em>();<span class="caret"></span></div>
+</div></section>
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="about"><div class="wrap about">
+ <div class="rv"><h2>A club where code meets people.</h2>
+  <p>Google Developer Groups on Campus is a program backed by Google Developers. At MSIT, our chapter is run by students, for students. You don't need experience, only curiosity and a willingness to build with others.</p></div>
+ <div class="pillars rv">
+  <div class="pillar" style="--c:var(--blue)"><h3>Learn</h3><p>Beginner-friendly sessions on tools students actually use.</p></div>
+  <div class="pillar" style="--c:var(--red)"><h3>Build</h3><p>Hack nights and team projects that end with something live.</p></div>
+  <div class="pillar" style="--c:var(--yellow)"><h3>Share</h3><p>Talks, mentoring and peer reviews. Teaching is the fastest way to learn.</p></div>
+ </div>
+</div></section>
+
+<section id="domains" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
+ <h2 class="rv">Pick your lane.</h2><p class="rv">Six domains. Join one, or hop between them.</p>
+ <div class="grid" id="dg"></div>
+</div></section>
+
+<section id="events"><div class="wrap">
+ <h2 class="rv">What we run.</h2><p class="rv">A typical semester, in order. Replace these with your real event names and dates.</p>
+ <div class="tl" id="evs"></div>
+</div></section>
+
+<section id="wins" class="band"><div class="wrap">
+ <h2 class="rv">In their words.</h2><p class="rv">Replace with real member quotes and achievements.</p>
+ <div class="quotes rv" id="qs"></div>
+</div></section>
+
+<section id="team"><div class="wrap">
+ <h2 class="rv">The people behind it.</h2><p class="rv">Swap the initials for official photos from the club's LinkedIn.</p>
+ <div class="team rv" id="tm"></div>
+</div></section>
+
+<section id="join" style="background:var(--surface);border-top:1px solid var(--line)"><div class="wrap join">
+ <div class="rv"><h2>Ready? Take a seat.</h2>
+  <p>Register to become a member. You'll get event invites, early access to workshops and a spot in your domain's group. Already registered? Log in on the right.</p>
+  <p style="margin-top:1rem">Organisers: <a href="#" id="adminOpen" style="color:var(--blue);font-weight:600">admin login</a></p></div>
+ <div class="panel rv">
+  <div class="tabs" role="tablist"><button role="tab" id="tReg" aria-selected="true">Register</button><button role="tab" id="tLog" aria-selected="false">Log in</button><button role="tab" id="tAdm" aria-selected="false">Admin</button></div>
+  <form id="fReg" novalidate>
+   <div class="two"><label>Full name<input name="name" required autocomplete="name"></label><label>Enrollment no.<input name="enrollment" required></label></div>
+   <div class="two"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Phone<input name="phone" type="tel" autocomplete="tel"></label></div>
+   <div class="two"><label>Branch<select name="branch" required><option value="">Select</option><option>CSE</option><option>IT</option><option>ECE</option><option>EEE</option><option>MAE</option><option>Other</option></select></label>
+    <label>Year<select name="year" required><option value="">Select</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option></select></label></div>
+   <label>Domain of interest<select name="domain"><option>Web Development</option><option>App Development</option><option>AI / ML</option><option>Cloud</option><option>UI / UX Design</option><option>DSA &amp; Competitive Coding</option></select></label>
+   <label>Why do you want to join?<textarea name="reason" rows="3" maxlength="500"></textarea></label>
+   <label>Password (8+ characters)<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+   <button class="btn" type="submit">Create my account</button><div class="msg" role="status"></div>
+  </form>
+  <form id="fLog" class="hide" novalidate>
+   <label>Email<input name="email" type="email" required autocomplete="email"></label>
+   <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+   <button class="btn" type="submit">Log in</button><div class="msg" role="status"></div>
+  </form>
+  <form id="fAdm" class="hide" novalidate>
+   <p style="font-size:.92rem">Restricted to authorised GDGC organisers.</p>
+   <label>Admin email<input name="email" type="email" required></label>
+   <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+   <button class="btn" type="submit">Open dashboard</button><div class="msg" role="status"></div>
+  </form>
+ </div>
+</div></section>
+</main>
+
+<section id="admin" class="hide"><div class="wrap">
+ <h2>Member dashboard</h2><p>Everyone who has registered, newest first.</p>
+ <div class="tools"><label>Search members<input id="q" placeholder="Name, email, branch, domain"></label><strong id="count"></strong></div>
+ <div class="tw"><table><thead><tr><th>Name</th><th>Email</th><th>Enrollment</th><th>Phone</th><th>Branch</th><th>Year</th><th>Domain</th><th>Why they joined</th><th>Registered</th></tr></thead><tbody id="rows"></tbody></table></div>
+ <p id="empty" class="hide" style="margin-top:1rem">No members match yet.</p>
+ <button class="btn ghost" style="margin-top:1.6rem" id="back">Back to site</button>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 GDGC MSIT. Student-run, Google-backed.</span>
+ <div class="socials"><a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/" rel="noopener">Instagram</a><a href="https://github.com/" rel="noopener">GitHub</a></div></div></footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C=['var(--blue)','var(--red)','var(--yellow)','var(--green)'];
+
+/* theme */
+const root=document.documentElement;
+function setTheme(t){root.dataset.theme=t;$('#theme').textContent=t==='dark'?'☀':'☾';try{localStorage.setItem('theme',t)}catch{}}
+let saved=null;try{saved=localStorage.getItem('theme')}catch{}
+setTheme(saved||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+$('#theme').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+$('#burger').onclick=()=>$('#links').classList.toggle('open');
+$$('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+
+/* content */
+const domains=[['Web Development','&lt;/&gt;','HTML, CSS, JS, React and backend basics. Build and deploy real sites.'],['App Development','{ }','Flutter and Android with Kotlin. Ship an app to a real phone.'],['AI / ML','AI','From data cleaning to models and the Gemini API.'],['Cloud','☁','Firebase and Google Cloud, so your projects run beyond localhost.'],['UI / UX Design','Aa','Figma, design systems and user research for devs and designers.'],['DSA &amp; Competitive Coding','O(n)','Weekly problem solving, contests and interview prep.']];
+$('#dg').innerHTML=domains.map((d,i)=>`<article class="card rv" style="--c:${C[i%4]}"><div class="ic">${d[1]}</div><h3>${d[0]}</h3><p>${d[2]}</p></article>`).join('');
+$('#mq').innerHTML=('<span>Web</span><span>Android</span><span>AI / ML</span><span>Cloud</span><span>Design</span><span>DSA</span>').repeat(8);
+const evs=[['Orientation','Meet the team, pick a domain, get a free sticker.'],['Study Jams','Hands-on weekly sessions in each domain.'],['Hack Night','Overnight build sprint with mentors on call.'],['Speaker Sessions','Industry engineers and alumni share how they got there.'],['Demo Day','Teams present what they built to the whole campus.']];
+$('#evs').innerHTML=evs.map((e,i)=>`<div class="ev rv" style="--c:${C[i%4]}"><small>Step ${i+1}</small><h3>${e[0]}</h3><p>${e[1]}</p></div>`).join('');
+const qs=[['I wrote my first API at a study jam and shipped my own project a month later.','Member, 2nd year CSE'],['The hack night taught me more about teamwork than any lecture.','Member, 3rd year IT'],['Mentoring juniors made me finally understand the basics myself.','Core team, 4th year ECE']];
+$('#qs').innerHTML=qs.map(q=>`<div class="quote"><p>“${q[0]}”</p><cite>${q[1]}</cite></div>`).join('');
+const team=[['Lead','Organiser'],['Tech Lead','Web &amp; Cloud'],['Design Lead','UI / UX'],['Ops Lead','Events'],['Content Lead','Media']];
+$('#tm').innerHTML=team.map((p,i)=>`<div class="person" style="--c:${C[i%4]}"><div class="avatar">${p[0][0]}</div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
+
+/* scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* api */
+async function api(url,body){
+  const r=await fetch(url,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,credentials:'same-origin'});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(d.error||'Something went wrong. Try again.');
+  return d;
+}
+let user=null;
+function render(){
+  $('#who').textContent=user?`Hi, ${user.name.split(' ')[0]}`:'';
+  $('#who').style.cssText='font-weight:600;font-size:.95rem';
+  $('#logout').classList.toggle('hide',!user);
+  $('#adminLink').classList.toggle('hide',!(user&&user.role==='admin'));
+}
+const msg=(f,t,ok)=>{const m=$('.msg',f);m.textContent=t;m.className='msg '+(ok?'ok':'err')};
+
+/* tabs */
+const forms={tReg:'fReg',tLog:'fLog',tAdm:'fAdm'};
+function tab(id){Object.entries(forms).forEach(([t,f])=>{$('#'+t).setAttribute('aria-selected',t===id);$('#'+f).classList.toggle('hide',t!==id)})}
+Object.keys(forms).forEach(t=>$('#'+t).onclick=()=>tab(t));
+$('#adminOpen').onclick=e=>{e.preventDefault();tab('tAdm');$('#join').scrollIntoView()};
+$$('[data-go=register]').forEach(a=>a.addEventListener('click',()=>tab('tReg')));
+
+function bind(id,url,after){
+  const f=$('#'+id);
+  f.onsubmit=async e=>{
+    e.preventDefault();
+    if(!f.checkValidity()){f.reportValidity();return}
+    const btn=$('button[type=submit]',f);btn.disabled=true;msg(f,'Working…',true);
+    try{const d=await api(url,Object.fromEntries(new FormData(f)));user=d.user;render();f.reset();msg(f,after(d.user),true);if(user.role==='admin')openAdmin()}
+    catch(err){msg(f,err.message,false)}
+    btn.disabled=false;
+  };
+}
+bind('fReg','/api/register',u=>`Welcome to GDGC MSIT, ${u.name.split(' ')[0]}! You're registered.`);
+bind('fLog','/api/login',u=>`Logged in as ${u.name}.`);
+bind('fAdm','/api/admin/login',u=>'Admin verified.');
+$('#logout').onclick=async()=>{await api('/api/logout',{});user=null;render();closeAdmin()};
+
+/* admin */
+let members=[];
+async function openAdmin(){
+  try{members=(await api('/api/admin/members')).members}catch(e){alert(e.message);return}
+  $('#site').classList.add('hide');$('#admin').classList.remove('hide');scrollTo(0,0);drawRows();
+}
+function closeAdmin(){$('#admin').classList.add('hide');$('#site').classList.remove('hide')}
+function drawRows(){
+  const q=$('#q').value.toLowerCase();
+  const list=members.filter(m=>Object.values(m).join(' ').toLowerCase().includes(q));
+  $('#count').textContent=`${list.length} of ${members.length} members`;
+  $('#empty').classList.toggle('hide',list.length>0);
+  $('#rows').innerHTML=list.map(m=>`<tr><td><strong>${esc(m.name)}</strong></td><td>${esc(m.email)}</td><td>${esc(m.enrollment)}</td><td>${esc(m.phone)||'-'}</td><td>${esc(m.branch)}</td><td>${esc(m.year)}</td><td><span class="pill">${esc(m.domain)}</span></td><td style="max-width:260px">${esc(m.reason)||'-'}</td><td>${esc(new Date(m.created_at.replace(' ','T')+'Z').toLocaleString())}</td></tr>`).join('');
+}
+$('#q').oninput=drawRows;
+$('#adminLink').onclick=openAdmin;
+$('#back').onclick=closeAdmin;
+
+api('/api/me').then(d=>{user=d.user;render()}).catch(()=>{});
+</script>
+</body>
+</html>
